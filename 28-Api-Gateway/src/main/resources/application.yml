@@ -1,0 +1,19 @@
+spring:
+  application:
+    name: Api-Gateway
+
+  cloud:
+    gateway:
+      routes:
+        - id: api-1
+          uri: lb://WELCOME
+          predicates:
+            - Path=/welcome
+
+        - id: api-2
+          uri: lb://GREET
+          predicates:
+            - Path=/greet
+server:
+  port: 4444
+
